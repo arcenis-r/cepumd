@@ -30,3 +30,21 @@ test_that("ce_hg has correct columns", {
     )
   )
 })
+
+test_that("ce_hg collapses multi-line titles into a single row", {
+  hg_inter_21 <- ce_hg(
+    2021,
+    "interview",
+    hg_zip_path = "../testdata/stubs.zip"
+  )
+  ucc_240214 <- hg_inter_21[hg_inter_21$ucc == "240214", ]
+
+  expect_equal(nrow(ucc_240214), 1)
+  expect_equal(
+    ucc_240214$title,
+    paste(
+      "Materials for plastering, paneling, roofing, gutters, downspouts,",
+      "siding, windows, doors, screens, and awnings"
+    )
+  )
+})

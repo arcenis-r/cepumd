@@ -172,7 +172,7 @@ ce_hg <- function(year, survey, hg_zip_path = NULL, hg_file_path = NULL) {
     dplyr::group_by(.data$line_group) |>
     tidyr::nest(.key = "stub_df") |>
     dplyr::mutate(
-      data = purrr::map(
+      stub_df = purrr::map(
         .data$stub_df,
         \(x) {
           x |>
